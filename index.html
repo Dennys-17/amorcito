@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solo porque sí ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      max-width: 420px;
+      width: 100%;
+      border-radius: 25px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      animation: fadeIn 1.5s ease;
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ff4d6d;
+      margin-bottom: 6px;
+      font-size: 2.2rem;
+    }
+    h2 {
+      font-size: 1rem;
+      color: #666;
+      margin: 18px 0 10px;
+    }
+    p {
+      font-size: 0.95rem;
+      color: #444;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    button {
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin: 6px 0;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .hidden { display: none; margin-top: 10px; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .gallery img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+    .list {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.list li {
+  background: #fff5f7;
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  color: #444;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+}
+
+    footer {
+      margin-top: 15px;
+      font-size: 0.75rem;
+      color: #888;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp 6s linear infinite;
+      color: rgba(255,77,109,0.6);
+      z-index: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+    @media (max-width: 480px) {
+          .gallery img {
+            height: 160px;  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Música -->
+  <audio id="musica" loop>
+    <source src="te-amo-y-mas.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Solo porque sí ❤️</h1>
+    <p>
+      No es una fecha especial.
+      No es un aniversario.
+      Es solo un recordatorio de que te elijo todos los días.
+    </p>
+
+    <button onclick="toggleMusica()">🎶 Poner nuestra canción</button>
+
+    <button onclick="mostrarMensaje()">💌 Algo que quiero que sepas</button>
+
+    <div id="mensaje" class="hidden">
+      <p>
+        Me gustas en lo simple, en lo cotidiano,
+        en los días normales que se vuelven especiales contigo.
+      </p>
+    </div>
+
+    <h2>Razones por las que me encantas</h2>
+    <ul class="list">
+      <ul class="list">
+  <li>💖 Tu forma de ser conmigo</li>
+  <li>🌸 Cómo me haces sentir en calma</li>
+  <li>😊 Tu sonrisa (sí, esa)</li>
+  <li>✨ Porque contigo todo fluye</li>
+</ul>
+
+    </ul>
+
+    <h2>Nuestros momentos 📸</h2>
+    <div class="gallery">
+      <img src="foto1.jpg" alt="Nosotros 1">
+      <img src="foto2.jpg" alt="Nosotros 2">
+      <img src="foto3.jpg" alt="Nosotros 3">
+      <img src="foto4.jpg" alt="Nosotros 4">
+    </div>
+
+    <button onclick="mostrarFinal()">✨ Última sorpresa</button>
+
+    <div id="final" class="hidden">
+      <p>
+        Si llegaste hasta aquí,
+        solo quiero que sepas que me haces muy feliz.
+        Y que me encanta compartir la vida contigo.
+      </p>
+    </div>
+
+    <footer>
+      Hecho sin una fecha especial, pero con mucho amor 💕
+    </footer>
+  </div>
+
+  <script>
+    function mostrarMensaje() {
+      const msg = document.getElementById('mensaje');
+      msg.style.display = msg.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function mostrarFinal() {
+      const f = document.getElementById('final');
+      f.style.display = f.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function toggleMusica() {
+      const audio = document.getElementById('musica');
+      audio.paused ? audio.play() : audio.pause();
+    }
+
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 700);
+  </script>
+</body>
+</html>
